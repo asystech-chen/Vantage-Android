@@ -82,8 +82,15 @@ object IFPrefs {
     // Disable AI Shake to Summarize
     prefs.setBoolPref(R.string.pref_key_enable_shake_to_summarize, false)
 
-    // Disable autofill by default
-    prefs.setDefaultBoolPref(R.string.pref_key_autofill_logins, false)
+    // Vantage: saved passwords should fill login forms like Firefox desktop. IronFox ships
+    // this off, and earlier Vantage versions already wrote the pref as false, so a new
+    // default alone would not reach existing installs; migrate them once.
+    prefs.setDefaultBoolPref(R.string.pref_key_autofill_logins, true)
+    val autofillMigration = "vantage_autofill_migrated"
+    if (!prefs.strPrefExists(autofillMigration)) {
+      prefs.setBoolPref(R.string.pref_key_autofill_logins, true)
+      prefs.setStrBoolPref(autofillMigration, true)
+    }
 
     // Disable Contile
     prefs.setBoolPref(R.string.pref_key_enable_contile, false)
