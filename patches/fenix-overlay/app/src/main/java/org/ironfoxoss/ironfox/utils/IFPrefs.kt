@@ -83,13 +83,16 @@ object IFPrefs {
     prefs.setBoolPref(R.string.pref_key_enable_shake_to_summarize, false)
 
     // Vantage: saved passwords should fill login forms like Firefox desktop. IronFox ships
-    // this off, and earlier Vantage versions already wrote the pref as false, so a new
-    // default alone would not reach existing installs; migrate them once.
+    // both the login manager and autofill off, and earlier Vantage versions already wrote
+    // the prefs as false, so a new default alone would not reach existing installs; migrate
+    // them once. `signon.rememberSignons` (driven by `save_logins`) gates filling entirely.
     prefs.setDefaultBoolPref(R.string.pref_key_autofill_logins, true)
-    val autofillMigration = "vantage_autofill_migrated"
-    if (!prefs.strPrefExists(autofillMigration)) {
+    val loginMigration = "vantage_logins_migrated"
+    if (!prefs.strPrefExists(loginMigration)) {
       prefs.setBoolPref(R.string.pref_key_autofill_logins, true)
-      prefs.setStrBoolPref(autofillMigration, true)
+      prefs.setBoolPref(R.string.pref_key_save_logins, true)
+      prefs.setBoolPref(R.string.pref_key_never_save_logins, false)
+      prefs.setStrBoolPref(loginMigration, true)
     }
 
     // Disable Contile
@@ -188,11 +191,12 @@ object IFPrefs {
     // Disable Nimbus Rollouts
     prefs.setBoolPref(R.string.pref_key_rollouts, false)
 
-    // Disable Password Manager by default
+    // Vantage: keep the password manager enabled so saved logins can autofill. Addresses
+    // and cards stay off.
     prefs.setDefaultBoolPref(R.string.pref_key_addresses_save_and_autofill_addresses, false)
     prefs.setDefaultBoolPref(R.string.pref_key_credit_cards_save_and_autofill_cards, false)
-    prefs.setDefaultBoolPref(R.string.pref_key_never_save_logins, true)
-    prefs.setDefaultBoolPref(R.string.pref_key_save_logins, false)
+    prefs.setDefaultBoolPref(R.string.pref_key_never_save_logins, false)
+    prefs.setDefaultBoolPref(R.string.pref_key_save_logins, true)
 
     // Disable Pocket
     prefs.setBoolPref(R.string.pref_key_pocket_homescreen_recommendations, false)
